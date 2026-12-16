@@ -19,8 +19,9 @@ class TaxiPage(BasePage):
     def tariff_description(self, name):
         self.click(self.format_locator(TaxiLocators.CARD, name=name))
         self.hover(TaxiLocators.PHONE)
-        self.hover(self.format_locator(TaxiLocators.INFO, name=name))
-        return self.text(TaxiLocators.DESCRIPTION)
+        return self.text_on_hover(
+            self.format_locator(TaxiLocators.INFO, name=name), TaxiLocators.DESCRIPTION
+        )
 
     @allure.step("Проверить поля заказа такси")
     def order_fields(self):

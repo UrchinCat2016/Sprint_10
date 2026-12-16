@@ -31,6 +31,14 @@ class BasePage:
     def hover(self, locator):
         ActionChains(self.driver).move_to_element(self.visible(locator)).perform()
 
+    def text_on_hover(self, locator, tooltip_locator):
+        def tooltip_text(driver):
+            self.hover(locator)
+            tooltip = EC.visibility_of_element_located(tooltip_locator)(driver)
+            return " ".join(tooltip.text.split()) if tooltip else False
+
+        return self.wait.until(tooltip_text)
+
     def enabled(self, locator):
         return self.visible(locator).is_enabled()
 
