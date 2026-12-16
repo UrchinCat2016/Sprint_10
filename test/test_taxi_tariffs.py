@@ -9,8 +9,10 @@ from helpers import tariff_cases
 class TestTaxiTariffs:
     @allure.title("В форме заказа шесть тарифов, один активный")
     def test_six_tariffs_with_one_active(self, taxi_page):
-        assert taxi_page.tariff_titles() == list(TARIFFS)
-        assert len(taxi_page.active_tariffs()) == 1
+        titles = taxi_page.tariff_titles()
+        active_tariffs = taxi_page.active_tariffs()
+        assert titles == list(TARIFFS)
+        assert len(active_tariffs) == 1
 
     @pytest.mark.parametrize("tariff,description", tariff_cases())
     @allure.title("Подсказка тарифа соответствует ТЗ")

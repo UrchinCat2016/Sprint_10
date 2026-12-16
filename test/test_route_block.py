@@ -16,5 +16,7 @@ class TestRouteBlock:
     @allure.title("Бесплатный маршрут за ноль минут для одинаковых адресов")
     def test_same_address_result(self, route_page, address):
         route_page.build_route(address, address)
-        assert route_page.route_block_displayed()
-        assert route_page.result_text() == SAME_ADDRESS_RESULT
+        block_displayed = route_page.route_block_displayed()
+        result = route_page.result_text()
+        assert block_displayed
+        assert result == SAME_ADDRESS_RESULT

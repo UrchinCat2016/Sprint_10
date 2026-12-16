@@ -35,8 +35,9 @@ class TestTaxiPreparation:
     @allure.title("Свой маршрут включает все шесть типов передвижения")
     def test_custom_mode_enables_transports(self, built_route):
         built_route.select_mode(CUSTOM_MODE)
-        assert built_route.active_mode() == CUSTOM_MODE
+        mode = built_route.active_mode()
         classes = built_route.transport_classes()
+        assert mode == CUSTOM_MODE
         assert len(classes) == len(TRANSPORTS)
         assert all("disabled" not in value.split() for value in classes)
 
