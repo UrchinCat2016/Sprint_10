@@ -4,6 +4,7 @@ from selenium import webdriver
 
 from data import ADDRESSES, FAST_MODE
 from pages.base_page import BasePage
+from pages.order_page import OrderPage
 from pages.route_page import RoutePage
 from pages.taxi_page import TaxiPage
 
@@ -38,6 +39,38 @@ def taxi_page(driver, built_route):
     page = TaxiPage(driver)
     page.tariff_titles()
     return page
+
+
+@pytest.fixture
+def work_tariff(taxi_page):
+    taxi_page.choose_work_tariff_with_table()
+    return taxi_page
+
+
+@pytest.fixture
+def taxi_order(driver, work_tariff):
+    price = work_tariff.selected_price()
+    payment = work_tariff.payment()
+    order_page = OrderPage(driver)
+    work_tariff.order()
+    try:
+        order_page.waiting_title()
+        yield {"page": order_page, "price": price, "payment": payment}
+    finally:
+        if not order_page.closed():
+            order_page.cancel()
+
+
+@pytest.fixture
+def completed_taxi_order(taxi_order):
+    taxi_order["page"].wait_for_car()
+    return taxi_order
+
+
+@pytest.fixture
+def taxi_order_details(completed_taxi_order):
+    completed_taxi_order["page"].open_details()
+    return completed_taxi_order
 
 
 @pytest.hookimpl(hookwrapper=True)
